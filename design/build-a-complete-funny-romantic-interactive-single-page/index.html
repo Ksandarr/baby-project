@@ -492,7 +492,33 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
 }
 </style>
 <style>[data-section="ask-art"] { display: block; width: 100%; }
-[data-section="ask-art"] .doodle { display: block; width: 100%; height: auto; }
+[data-section="ask-art"] .ask-art-frame {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 420px);
+  padding: var(--pad-card);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker);
+  transform: rotate(-2.5deg);
+}
+[data-section="ask-art"] .ask-art-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 713 / 800;
+  object-fit: contain;
+  border-radius: 0;
+}
+[data-section="ask-art"] .ask-art-sign {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--space-5));
+  width: 56%;
+  height: auto;
+  transform: translateX(-50%) rotate(4deg);
+}
 </style>
 <style>[data-section="ask-headline"] {
   text-align: center;
@@ -653,6 +679,28 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
   color: var(--ink);
 }
 
+[data-section="case-wait"] .case-wait-photo {
+  margin: 0;
+  width: 100%;
+  max-width: 22rem;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--ground-blush);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+}
+
+[data-section="case-wait"] .case-wait-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 675 / 900;
+  object-fit: contain;
+}
+
 @media (max-width: 519px) {
   [data-section="case-wait"] .case-wait-panels {
     grid-template-columns: minmax(0, 1fr);
@@ -720,6 +768,31 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
   font-size: var(--fs-sm);
   line-height: var(--lh-sm);
   color: var(--ink-muted);
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-photo img {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  aspect-ratio: 738 / 900;
+  object-fit: contain;
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-photo figcaption {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  text-wrap: balance;
 }
 
 @media (max-width: 399px) {
@@ -898,6 +971,41 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
 
 [data-section="yes-stars"] .doodle {
   aspect-ratio: 440 / 400;
+}
+
+[data-section="yes-stars"] .yes-stars-photo {
+  margin: 0 auto var(--space-6);
+  width: min(100%, 260px);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: var(--stroke-doodle) solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker);
+  transform: rotate(1.5deg);
+  text-align: center;
+}
+
+[data-section="yes-stars"] .yes-stars-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 562 / 1000;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+[data-section="yes-stars"] .yes-stars-photo figcaption {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+[data-section="yes-stars"] .doodle {
+  max-width: 280px;
+  display: block;
+  margin-inline: auto;
 }
 </style>
 <style>[data-section="plan-intro"] {
@@ -1138,33 +1246,13 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
       <div class="band-hero">
         <div class="wrap grid hero-grid">
           <div data-section="ask-art">
-  <svg class="doodle" viewBox="0 0 480 480" role="img" aria-label="Сърчице с надежда държи табела „кажи да?“">
-    <!-- heart body -->
-    <path class="f-accent" d="M240 192 C222 126 118 124 120 214 C122 292 208 340 240 392 C274 342 362 290 360 212 C358 126 258 128 240 192 Z"/>
-    <!-- face -->
-    <circle class="f-ink" cx="203" cy="222" r="6"/>
-    <circle class="f-ink" cx="277" cy="222" r="6"/>
-    <ellipse class="f-blush" cx="176" cy="248" rx="15" ry="10"/>
-    <ellipse class="f-blush" cx="304" cy="248" rx="15" ry="10"/>
-    <path class="f-none" d="M222 244 C232 258 248 258 258 244"/>
-    <!-- sign -->
-    <g transform="rotate(-4 240 338)">
-      <rect class="f-surface" x="124" y="296" width="232" height="84" rx="10"/>
-      <text x="240" y="349" text-anchor="middle" font-size="36">кажи да?</text>
-    </g>
-    <!-- arms and hands -->
-    <path class="f-none" d="M128 270 C106 280 100 306 122 326"/>
-    <path class="f-none" d="M352 262 C376 270 382 296 358 312"/>
-    <circle class="f-accent" cx="123" cy="328" r="10"/>
-    <circle class="f-accent" cx="357" cy="314" r="10"/>
-    <!-- small hearts -->
-    <path class="f-none" d="M78 108 C56 94 62 78 78 88 C94 78 100 94 78 108 Z"/>
-    <path class="f-none" d="M410 160 C390 148 394 132 410 141 C426 132 430 148 410 160 Z"/>
-    <path class="f-none" d="M414 420 C394 408 398 392 414 401 C430 392 434 408 414 420 Z"/>
-    <!-- sparkles -->
-    <path class="f-none" d="M404 62 C406 76 410 80 424 82 C410 84 406 88 404 102 C402 88 398 84 384 82 C398 80 402 76 404 62 Z"/>
-    <path class="f-none" d="M62 216 C63 226 66 229 76 230 C66 231 63 234 62 244 C61 234 58 231 48 230 C58 229 61 226 62 216 Z"/>
-  </svg>
+  <figure class="ask-art-frame">
+    <img class="ask-art-photo" src="assets/att/pasted-1797020246573.png" width="713" height="800" decoding="async" fetchpriority="high" alt="Усмихната двойка се снима отдолу нагоре, всеки държи фунийка сладолед">
+    <svg class="doodle ask-art-sign" viewBox="0 0 232 84" role="img" aria-label="Табела „кажи да?“">
+      <rect class="f-surface" x="4" y="4" width="224" height="76" rx="10"/>
+      <text x="116" y="55" text-anchor="middle" font-size="36">кажи да?</text>
+    </svg>
+  </figure>
 </div>
 
           <div data-section="ask-headline">
@@ -1241,6 +1329,10 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
       <figcaption>Аз, четири секунди по-късно:</figcaption>
     </figure>
   </div>
+  <figure class="case-wait-photo">
+    <img src="sections/case-wait/restaurant.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Усмихната жена в розова блуза държи вилица на маса в механа, пред нея чиния с домати и сирене, чаша вино и халба бира">
+    <figcaption>Имаме опит в тези неща.</figcaption>
+  </figure>
 </article>
 
           <article class="card" data-section="case-pros-cons" aria-labelledby="case-pros-cons-title">
@@ -1260,6 +1352,10 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
       <p class="case-pros-cons-none">Ще ти открадна една хапка. Най-много две.</p>
     </div>
   </div>
+  <figure class="case-pros-cons-photo">
+    <img src="sections/case-pros-cons/photo-900.webp" srcset="sections/case-pros-cons/photo-480.webp 393w, sections/case-pros-cons/photo-900.webp 738w" sizes="(max-width: 600px) 60vw, 240px" width="738" height="900" loading="lazy" decoding="async" alt="Усмихната жена с очила и розов суичър закрива устата си с ръка и държи вилица над чиния с ориз">
+    <figcaption>Комисията по хапването одобрява.</figcaption>
+  </figure>
 </article>
 
           <article class="card card-blush" data-section="case-forecast" aria-labelledby="case-forecast-title">
@@ -1330,6 +1426,10 @@ html[data-plan] [data-show-if="no-plan"] { display: none; }
 </section>
 
           <div data-section="yes-stars">
+  <figure class="yes-stars-photo">
+    <img src="assets/opt/yes-stars-fries.jpg" width="562" height="1000" loading="lazy" decoding="async" alt="Усмихната жена с черна плетена шапка и черно облекло в механа протяга към устата си пържена картофка със сирене; пред нея е купа с шопска салата">
+    <figcaption>Ето това е правилното настроение!</figcaption>
+  </figure>
   <svg class="doodle" viewBox="0 0 440 400" role="img" aria-label="Две щастливи сърчица се държат за ръце под пет звезди" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <path id="yes-stars-star" d="M1 -30 L8 -11 L28 -9 L12 4 L18 25 L0 13 L-17 24 L-12 4 L-29 -9 L-8 -11 Z"/>
