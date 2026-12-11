@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>БебЦе! Чийт хапване на Коледния Базар?</title>
+  <meta name="description" content="Имам много сериозно предложение. Включва теб, мен и неприлично много храна.">
+  <meta property="og:title" content="БебЦе! Чийт хапване на Коледния Базар?">
+  <meta property="og:description" content="Имам много сериозно предложение. Включва теб, мен и неприлично много храна.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFF6EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C6 21 3 15 3 10.5 3 6.9 5.9 4 9.4 4c2.7 0 4.9 1.5 6.6 4 1.7-2.5 3.9-4 6.6-4C26.1 4 29 6.9 29 10.5 29 15 26 21 16 28z' fill='%23C8285A' stroke='%233B1E2A' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>/* Date invite — design tokens. Every colour, size, space, radius, shadow and timing comes from here. */
+:root {
+  /* Grounds and surfaces */
+  --ground: #FFF6EE;          /* cream page ground */
+  --ground-blush: #FFE9E6;    /* alternate band ground */
+  --surface: #FFFDFB;         /* cards, inputs */
+  --surface-blush: #FFDDE1;   /* blush card / selected fill */
+
+  /* Text */
+  --ink: #3B1E2A;             /* text, doodle lines, borders, sticker shadows */
+  --ink-muted: #75505C;       /* secondary text, 5.9:1 on blush ground */
+
+  /* Lines */
+  --line: #E9C9C4;            /* soft hairlines and dashed rules */
+  --border-ink: 2px solid var(--ink);
+
+  /* The one accent: raspberry rose */
+  --accent: #C8285A;          /* buttons, selected state, focus ring, accent text (5.3:1 on cream) */
+  --accent-strong: #A61E4A;   /* hover / pressed accent */
+  --on-accent: #FFFFFF;
+  --accent-soft: #FFC9D4;     /* doodle fills, selected card ground */
+  --blush: #FF9FB3;           /* doodle cheeks and confetti only, never text */
+
+  /* Type */
+  /* Cyrillic-capable only: Japanese rounded fonts set Cyrillic full-width, and fonts without Cyrillic mix faces mid-word. */
+  --font-display: ui-rounded, "SF Pro Rounded", Comfortaa, Nunito, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Type scale: 7 sizes, each with its line height */
+  --fs-xs: 0.8125rem;  --lh-xs: 1.4;    /* 13px  fine print, counters */
+  --fs-sm: 0.9375rem;  --lh-sm: 1.5;    /* 15px  meta, labels */
+  --fs-md: 1.0625rem;  --lh-md: 1.55;   /* 17px  body, buttons */
+  --fs-lg: 1.25rem;    --lh-lg: 1.45;   /* 20px  lead copy, large buttons */
+  --fs-xl: 1.625rem;   --lh-xl: 1.2;    /* 26px  card titles, h3 */
+  --fs-2xl: clamp(2rem, 1.45rem + 2.2vw, 3rem);       --lh-2xl: 1.05;  /* section headings, h2 */
+  --fs-3xl: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);   --lh-3xl: 0.98;  /* the big question, h1 */
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Layout */
+  --wrap: 1120px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --band-pad: clamp(48px, 8vw, 96px);
+  --pad-card: var(--space-5);     /* the one card padding, everywhere */
+  --measure: 60ch;
+
+  /* Radii (inner radius in a card = --radius-lg − --pad-card = --radius-sm) */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  /* Shadows: hard "sticker" offsets in ink, plus one soft lift */
+  --shadow-sticker: 5px 5px 0 var(--ink);
+  --shadow-sticker-sm: 3px 3px 0 var(--ink);
+  --shadow-soft: 0 16px 40px -12px rgba(59, 30, 42, 0.28);
+
+  /* Doodles and icons */
+  --stroke-doodle: 2.5;
+  --stroke-icon: 2;
+  --icon-sm: 18px;
+  --icon-md: 24px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;
+  --dur-fast: 180ms;
+  --dur-base: 240ms;
+  --dur-dodge: 280ms;
+}
+</style>
+<style>/* Date invite — base styles, shared pieces, stage panels and band layout. */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+p { margin: 0; max-width: var(--measure); }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+h1 { font-size: var(--fs-3xl); line-height: var(--lh-3xl); }
+h2 { font-size: var(--fs-2xl); line-height: var(--lh-2xl); }
+h3 { font-size: var(--fs-xl); line-height: var(--lh-xl); }
+
+.lead { font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--ink-muted); }
+.muted { color: var(--ink-muted); }
+.small { font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.fine { font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--ink-muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-4); top: var(--space-4); z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink); color: var(--ground); border-radius: var(--radius-pill);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-md); line-height: var(--lh-md);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-sticker-sm);
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: scale(0.97); box-shadow: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-secondary { background: var(--surface); color: var(--ink); }
+.btn-quiet {
+  border-color: transparent; background: transparent; box-shadow: none;
+  color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  padding-inline: var(--space-3);
+}
+.btn-lg { min-height: 60px; padding: var(--space-4) var(--space-6); font-size: var(--fs-lg); line-height: var(--lh-lg); box-shadow: var(--shadow-sticker); }
+.btn-lg:active { box-shadow: none; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+.btn .icon { width: var(--icon-sm); height: var(--icon-sm); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: var(--pad-card);
+  box-shadow: var(--shadow-sticker);
+}
+.card-blush { background: var(--surface-blush); }
+.inner { border-radius: var(--radius-sm); } /* any box nested in a card */
+
+/* Selectable plan card (a <button>) */
+.choice {
+  position: relative;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4);
+  width: 100%; height: 100%;
+  padding: var(--pad-card);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.choice:active { transform: scale(0.97); box-shadow: var(--shadow-sticker-sm); }
+.choice[aria-pressed="true"] { background: var(--surface-blush); border-color: var(--accent); }
+.choice-check {
+  /* sits inside the card's first inner box, clear of its edge, never straddling it */
+  position: absolute; top: calc(var(--pad-card) + var(--space-3)); right: calc(var(--pad-card) + var(--space-3)); z-index: 1;
+  width: 32px; height: 32px; flex-shrink: 0;
+  border: var(--border-ink); border-radius: var(--radius-pill);
+  background: var(--surface);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.choice-check::after {
+  content: ""; position: absolute; left: 9px; top: 5px;
+  width: 8px; height: 14px;
+  border: solid var(--on-accent); border-width: 0 3px 3px 0;
+  transform: rotate(45deg); opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.choice[aria-pressed="true"] .choice-check { background: var(--accent); border-color: var(--accent); }
+.choice[aria-pressed="true"] .choice-check::after { opacity: 1; }
+
+/* Chips (day picker) */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-md); line-height: var(--lh-md); font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--ink); color: var(--on-accent); }
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Fields */
+.field-label { display: block; font-weight: var(--fw-bold); margin-bottom: var(--space-2); }
+.field {
+  display: block; width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-md); line-height: var(--lh-md);
+  resize: vertical;
+}
+.field::placeholder { color: var(--ink-muted); }
+.field:focus-visible { outline-offset: 2px; }
+
+/* The copyable reply */
+.reply-box {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-md); line-height: var(--lh-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: none;
+}
+.status { min-height: calc(var(--fs-sm) * var(--lh-sm)); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--accent); font-weight: var(--fw-semibold); }
+
+/* Key/value rows (summary) */
+.kv { display: grid; grid-template-columns: minmax(80px, auto) minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; }
+.kv dt { color: var(--ink-muted); font-size: var(--fs-sm); line-height: var(--lh-md); }
+.kv dd { margin: 0; font-weight: var(--fw-bold); min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Doodles and icons ---------- */
+.doodle { width: 100%; height: auto; overflow: visible; }
+.doodle * { stroke: var(--ink); stroke-width: var(--stroke-doodle); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.doodle .f-none { fill: none; }
+.doodle .f-ink { fill: var(--ink); }
+.doodle .f-accent { fill: var(--accent); }
+.doodle .f-soft { fill: var(--accent-soft); }
+.doodle .f-blush { fill: var(--blush); stroke: none; }
+.doodle .f-surface { fill: var(--surface); }
+.doodle .f-ground { fill: var(--ground); }
+.doodle .no-stroke { stroke: none; }
+.doodle text { stroke: none; fill: var(--ink); font-family: var(--font-display); font-weight: var(--fw-black); }
+.icon { width: var(--icon-md); height: var(--icon-md); flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: var(--stroke-icon); stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Hover (fine pointers only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { box-shadow: var(--shadow-sticker); }
+  .btn-primary:hover { background: var(--accent-strong); }
+  .btn-secondary:hover { background: var(--surface-blush); }
+  .btn-quiet:hover { box-shadow: none; color: var(--accent); }
+  .choice:hover { background: var(--ground-blush); }
+  .choice[aria-pressed="true"]:hover { background: var(--surface-blush); }
+  .chip:hover { background: var(--surface-blush); }
+  .chip[aria-pressed="true"]:hover { background: var(--accent-strong); }
+  a:hover { color: var(--accent-strong); }
+}
+
+/* ---------- Page layout ---------- */
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.band { padding-block: var(--band-pad); }
+.band-blush { background: var(--ground-blush); }
+.topbar { padding-block: var(--space-4); }
+.band-foot { padding-block: var(--space-7); border-top: 2px dashed var(--line); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.grid > * { min-width: 0; }
+
+/* Stage panels: one visible at a time, set by global.js on <html data-stage> */
+/* Without global.js (no data-stage yet) every stage shows; once it runs, only the current one. */
+html[data-stage]:not([data-stage="ask"]) [data-stage-panel="ask"],
+html[data-stage]:not([data-stage="yes"]) [data-stage-panel="yes"] { display: none; }
+html[data-stage="ask"] [data-stage-panel="ask"],
+html[data-stage="yes"] [data-stage-panel="yes"] { animation: stage-in var(--dur-base) var(--ease-out) both; }
+@keyframes stage-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Conditional rows, driven by global.js */
+html:not([data-has-note]) [data-show-if="note"] { display: none; }
+html:not([data-plan]) [data-show-if="plan"] { display: none; }
+html[data-plan] [data-show-if="no-plan"] { display: none; }
+
+/* Hero (ask): mobile = art, headline, buttons */
+.hero-grid { padding-top: var(--space-5); padding-bottom: var(--space-8); row-gap: var(--space-6); }
+[data-section="ask-art"] { max-width: 420px; width: 100%; justify-self: center; }
+
+/* Case band */
+.case-grid { row-gap: var(--space-6); }
+
+/* Yes band */
+.yes-grid { align-items: center; row-gap: var(--space-6); }
+
+/* Plans band */
+.plans-grid { row-gap: var(--space-6); }
+
+/* Reply band */
+.reply-grid { align-items: start; row-gap: var(--space-6); }
+
+@media (min-width: 720px) {
+  .plans-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .plans-grid > [data-section="plan-intro"] { grid-column: 1 / -1; }
+  .plans-grid > [data-section="plan-coffee"],
+  .plans-grid > [data-section="plan-dinner"],
+  .plans-grid > [data-section="plan-movie"] { grid-column: span 2; }
+  .plans-grid > [data-section="day-picker"],
+  .plans-grid > [data-section="note-field"] { grid-column: span 3; }
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas: "headline art" "buttons art";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    align-items: start;
+    padding-top: var(--space-7);
+  }
+  .hero-grid > [data-section="ask-headline"] { grid-area: headline; align-self: end; }
+  .hero-grid > [data-section="ask-buttons"] { grid-area: buttons; }
+  .hero-grid > [data-section="ask-art"] { grid-area: art; align-self: center; max-width: 480px; }
+
+  .case-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .case-grid > [data-section="case-intro"],
+  .case-grid > [data-section="case-cta"] { grid-column: 1 / -1; }
+  .case-grid > [data-section="case-wait"] { grid-column: span 7; }
+  .case-grid > [data-section="case-pros-cons"] { grid-column: span 5; }
+  .case-grid > [data-section="case-forecast"] { grid-column: span 5; }
+  .case-grid > [data-section="case-terms"] { grid-column: span 7; }
+
+  .yes-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-8); }
+
+  .plans-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .plans-grid > [data-section="plan-coffee"],
+  .plans-grid > [data-section="plan-dinner"],
+  .plans-grid > [data-section="plan-movie"] { grid-column: span 4; }
+  .plans-grid > [data-section="day-picker"] { grid-column: span 7; }
+  .plans-grid > [data-section="note-field"] { grid-column: span 5; }
+
+  .reply-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-6); }
+}
+
+/* Confetti overlay, drawn by global.js on Yes */
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<style>[data-section="top-bar"] {
+  background: var(--ground);
+  border-bottom: 2px solid var(--line);
+}
+[data-section="top-bar"] .top-bar-row {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+[data-section="top-bar"] .top-bar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+[data-section="top-bar"] .top-bar-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+[data-section="top-bar"] .top-bar-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  color: var(--ink);
+  white-space: nowrap;
+}
+[data-section="top-bar"] .top-bar-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-family: var(--font-body);
+}
+[data-section="top-bar"] .top-bar-step {
+  display: flex;
+  align-items: center;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+[data-section="top-bar"] .top-bar-step + .top-bar-step::before {
+  content: "";
+  width: var(--space-5);
+  margin: 0 var(--space-2);
+  border-top: 2px dashed var(--ink);
+}
+[data-section="top-bar"] .top-bar-step span {
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+}
+
+/* Ask current */
+[data-section="top-bar"][data-stage="ask"] [data-step="ask"],
+[data-section="top-bar"][data-stage="yes"]:not([data-plan]) [data-step="plan"],
+[data-section="top-bar"][data-stage="yes"][data-plan] [data-step="reply"] {
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+}
+[data-section="top-bar"][data-stage="ask"] [data-step="ask"] span,
+[data-section="top-bar"][data-stage="yes"]:not([data-plan]) [data-step="plan"] span,
+[data-section="top-bar"][data-stage="yes"][data-plan] [data-step="reply"] span {
+  border-bottom-color: var(--accent);
+}
+/* Done steps */
+[data-section="top-bar"][data-stage="yes"] [data-step="ask"],
+[data-section="top-bar"][data-stage="yes"][data-plan] [data-step="plan"] {
+  color: var(--ink);
+}
+
+@media (max-width: 479px) {
+  [data-section="top-bar"] .top-bar-step span { display: none; }
+  [data-section="top-bar"][data-stage="ask"] [data-step="ask"] span,
+  [data-section="top-bar"][data-stage="yes"]:not([data-plan]) [data-step="plan"] span,
+  [data-section="top-bar"][data-stage="yes"][data-plan] [data-step="reply"] span { display: block; }
+  /* keep the dashed joins as small dots-line so progress still reads */
+  [data-section="top-bar"] .top-bar-step + .top-bar-step::before { width: var(--space-4); margin: 0 var(--space-1); }
+  [data-section="top-bar"] .top-bar-step:first-child + .top-bar-step::before { margin-left: 0; }
+}
+</style>
+<style>[data-section="ask-art"] { display: block; width: 100%; }
+[data-section="ask-art"] .doodle { display: block; width: 100%; height: auto; }
+</style>
+<style>[data-section="ask-headline"] {
+  text-align: center;
+  min-width: 0;
+}
+
+[data-section="ask-headline"] h1 {
+  max-width: 16ch;
+  margin-inline: auto;
+  text-wrap: balance;
+  font-size: var(--fs-3xl);
+}
+
+[data-section="ask-headline"] .ask-headline-hey {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: var(--fs-xl);
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+[data-section="ask-headline"] .lead {
+  margin-top: var(--space-5);
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  [data-section="ask-headline"] {
+    text-align: left;
+  }
+  [data-section="ask-headline"] h1,
+  [data-section="ask-headline"] .lead {
+    margin-inline: 0;
+  }
+}
+</style>
+<style>[data-section="ask-buttons"] {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+[data-section="ask-buttons"] .ask-buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: 100%;
+}
+
+[data-section="ask-buttons"] .btn-primary {
+  --ask-buttons-g: var(--ask-buttons-grow, 1);
+  font-size: min(calc(var(--fs-lg) * var(--ask-buttons-g)), var(--fs-2xl));
+  padding: calc(var(--space-4) * var(--ask-buttons-g)) calc(var(--space-6) * var(--ask-buttons-g));
+  min-height: calc(60px * var(--ask-buttons-g));
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  transition: font-size var(--dur-base) var(--ease-out), padding var(--dur-base) var(--ease-out), min-height var(--dur-base) var(--ease-out), transform var(--dur-press) var(--ease-out), box-shadow var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+[data-section="ask-buttons"] .btn-secondary {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  transform: translate(var(--ask-buttons-x, 0px), var(--ask-buttons-y, 0px));
+  transition: transform var(--dur-dodge) var(--ease-out), box-shadow var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+[data-section="ask-buttons"] .btn:active {
+  transform: scale(0.97);
+}
+[data-section="ask-buttons"] .btn-secondary:active {
+  transform: translate(var(--ask-buttons-x, 0px), var(--ask-buttons-y, 0px)) scale(0.97);
+}
+
+[data-section="ask-buttons"] .fine {
+  max-width: 100%;
+  min-height: calc(var(--fs-xs) * var(--lh-xs));
+}
+
+@media (min-width: 720px) {
+  [data-section="ask-buttons"] { min-height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-section="ask-buttons"] .btn-primary,
+  [data-section="ask-buttons"] .btn-secondary {
+    transition: none;
+    transform: none;
+  }
+}
+</style>
+<style>[data-section="case-intro"] {
+  padding-bottom: var(--space-5);
+}
+
+[data-section="case-intro"] .case-intro-copy {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+  display: grid;
+  gap: var(--space-4);
+}
+
+[data-section="case-intro"] h2,
+[data-section="case-intro"] .lead {
+  margin: 0;
+}
+
+[data-section="case-intro"] h2 {
+  text-wrap: balance;
+}
+</style>
+<style>[data-section="case-wait"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+[data-section="case-wait"] .case-wait-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+[data-section="case-wait"] .case-wait-panel {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--ground-blush);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+}
+
+[data-section="case-wait"] .case-wait-art {
+  aspect-ratio: 240 / 200;
+  width: 100%;
+}
+
+[data-section="case-wait"] .case-wait-art .doodle {
+  width: 100%;
+  height: 100%;
+}
+
+[data-section="case-wait"] figcaption {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+@media (max-width: 519px) {
+  [data-section="case-wait"] .case-wait-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
+<style>[data-section="case-pros-cons"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-col {
+  min-width: 0;
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-label {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-bold);
+  color: var(--ink-muted);
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+  font-weight: var(--fw-bold);
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-list span {
+  min-width: 0;
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-list .icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  margin-top: var(--space-1);
+  color: var(--accent);
+}
+
+[data-section="case-pros-cons"] .case-pros-cons-none {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 399px) {
+  [data-section="case-pros-cons"] .case-pros-cons-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
+<style>[data-section="case-forecast"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+[data-section="case-forecast"] .cf-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+[data-section="case-forecast"] .cf-sun {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+[data-section="case-forecast"] .cf-figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+[data-section="case-forecast"] .cf-number {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-3xl);
+  letter-spacing: -0.015em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-section="case-forecast"] .cf-label {
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+[data-section="case-forecast"] .cf-kv dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-section="case-forecast"] .cf-kv {
+  padding-top: var(--space-5);
+  border-top: 2px dashed var(--line);
+  row-gap: var(--space-3);
+}
+
+[data-section="case-forecast"] .cf-kv dt {
+  color: var(--ink-muted);
+}
+</style>
+<style>[data-section="case-terms"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+[data-section="case-terms"] .case-terms-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: case-terms;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+[data-section="case-terms"] .case-terms-list li {
+  counter-increment: case-terms;
+  display: grid;
+  grid-template-columns: var(--space-5) minmax(0, 1fr);
+  column-gap: var(--space-3);
+}
+
+[data-section="case-terms"] .case-terms-list li::before {
+  content: counter(case-terms) ".";
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-section="case-terms"] .case-terms-sign {
+  margin-top: var(--space-6);
+  padding-top: var(--space-2);
+  border-top: 2px dashed var(--line);
+}
+</style>
+<style>[data-section="case-cta"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+  padding-block: var(--space-6);
+}
+
+[data-section="case-cta"] h2 {
+  text-wrap: balance;
+  max-width: 20ch;
+  margin: 0;
+}
+
+[data-section="case-cta"] .case-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+}
+</style>
+<style>[data-section="yes-headline"] {
+  padding: var(--band-pad) var(--gutter) var(--space-6);
+  text-align: left;
+}
+
+[data-section="yes-headline"] .yes-headline-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+
+[data-section="yes-headline"] h1 {
+  max-width: 14ch;
+  font-size: var(--fs-3xl);
+  margin: 0 0 var(--space-5);
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+
+[data-section="yes-headline"] h1:focus,
+[data-section="yes-headline"] h1:focus-visible {
+  outline: none;
+}
+
+[data-section="yes-headline"] .lead {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+@media (max-width: 959px) {
+  [data-section="yes-headline"] {
+    text-align: center;
+  }
+  [data-section="yes-headline"] h1,
+  [data-section="yes-headline"] .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+</style>
+<style>[data-section="yes-stars"] {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+[data-section="yes-stars"] .doodle {
+  aspect-ratio: 440 / 400;
+}
+</style>
+<style>[data-section="plan-intro"] {
+  max-width: 640px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+[data-section="plan-intro"] h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+[data-section="plan-intro"] .lead {
+  margin: 0;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+</style>
+<style>[data-section="plan-coffee"] { height: 100%; min-width: 0; }
+[data-section="plan-coffee"] .plan-coffee-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-4);
+  background: var(--ground-blush);
+  border-radius: var(--radius-sm);
+}
+[data-section="plan-coffee"] .plan-coffee-art .doodle {
+  width: 100%;
+  height: 100%;
+}
+[data-section="plan-coffee"] h3 { min-width: 0; }
+[data-section="plan-coffee"] .muted { display: block; min-width: 0; }
+</style>
+<style>[data-section="plan-dinner"] .plan-dinner-art {
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-4);
+  background: var(--ground-blush);
+  border-radius: var(--radius-sm);
+}
+
+[data-section="plan-dinner"] .plan-dinner-art .doodle {
+  width: 100%;
+  height: 100%;
+}
+
+[data-section="plan-dinner"] .plan-dinner-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+[data-section="plan-dinner"] .plan-dinner-line {
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+</style>
+<style>[data-section="plan-movie"] { height: 100%; }
+[data-section="plan-movie"] .plan-movie-art {
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-4);
+  background: var(--ground-blush);
+  border-radius: var(--radius-sm);
+}
+[data-section="plan-movie"] .choice[aria-pressed="true"] .plan-movie-art { background: var(--accent-soft); }
+[data-section="plan-movie"] .plan-movie-art .doodle { height: 100%; }
+[data-section="plan-movie"] .plan-movie-text { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+[data-section="plan-movie"] .plan-movie-line { font-size: var(--fs-md); line-height: var(--lh-md); }
+</style>
+<style>[data-section="day-picker"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+}
+[data-section="day-picker"] h3 {
+  min-width: 0;
+}
+</style>
+<style>[data-section="note-field"] { height: 100%; }
+[data-section="note-field"] .field { min-height: 96px; }
+[data-section="note-field"] .note-field-foot { display: flex; justify-content: flex-end; margin-top: var(--space-2); }
+</style>
+<style>[data-section="summary-card"] {
+  width: 100%;
+  max-width: 560px;
+}
+
+[data-section="summary-card"] .summary-card-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  column-gap: var(--pad-card);
+  align-items: center;
+}
+
+[data-section="summary-card"] .summary-card-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+[data-section="summary-card"] h2 {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+
+[data-section="summary-card"] .kv {
+  align-items: baseline;
+  row-gap: var(--space-4);
+}
+
+[data-section="summary-card"] .kv dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+  font-weight: var(--fw-bold);
+}
+
+/* Stub: spans the full card height; its left edge is the dashed perforation */
+[data-section="summary-card"] .summary-card-stub {
+  position: relative;
+  align-self: stretch;
+  margin-block: calc(-1 * var(--pad-card));
+  padding-left: var(--space-4);
+  border-left: 2px dashed var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-section="summary-card"] .summary-card-stub .doodle {
+  width: 100%;
+  max-width: 64px;
+  height: auto;
+}
+
+/* Half-circle notches where the perforation meets the card edge */
+[data-section="summary-card"] .summary-card-stub::before,
+[data-section="summary-card"] .summary-card-stub::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--ground);
+}
+[data-section="summary-card"] .summary-card-stub::before {
+  top: -13px;
+  clip-path: inset(50% 0 0 0);
+}
+[data-section="summary-card"] .summary-card-stub::after {
+  bottom: -13px;
+  clip-path: inset(0 0 50% 0);
+}
+</style>
+<style>[data-section="reply-copy"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+[data-section="reply-copy"] h2 {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+[data-section="reply-copy"] .reply-box {
+  padding: var(--space-5);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+  min-height: 12em;
+}
+[data-section="reply-copy"] .reply-copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+[data-section="reply-copy"] .reply-copy-actions .status {
+  min-width: 0;
+}
+</style>
+<style>[data-section="footer-note"] .footer-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+[data-section="footer-note"] .footer-note-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+[data-section="footer-note"] .footer-note-heart {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Към въпроса</a>
+
+  <header class="topbar wrap">
+    <header data-section="top-bar">
+  <div class="top-bar-row">
+    <div class="top-bar-brand">
+      <svg class="doodle top-bar-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <path class="f-accent" d="M14 25 C6 19 3 15 3 10.5 C3 6.8 5.8 4.5 9 4.5 C11.3 4.5 13 5.8 14 7.8 C15 5.8 16.8 4.5 19 4.5 C22.2 4.5 25 6.8 25 10.5 C25 15 22 19 14 25 Z"/>
+      </svg>
+      <span class="top-bar-title">Покана</span>
+    </div>
+    <ol class="top-bar-steps">
+      <li class="top-bar-step" data-step="ask"><span>Въпрос</span></li>
+      <li class="top-bar-step" data-step="plan"><span>План</span></li>
+      <li class="top-bar-step" data-step="reply"><span>Отговор</span></li>
+    </ol>
+  </div>
+</header>
+
+  </header>
+
+  <main id="main">
+    <section class="stage" data-stage-panel="ask" id="ask" aria-label="Въпросът">
+      <div class="band-hero">
+        <div class="wrap grid hero-grid">
+          <div data-section="ask-art">
+  <svg class="doodle" viewBox="0 0 480 480" role="img" aria-label="Сърчице с надежда държи табела „кажи да?“">
+    <!-- heart body -->
+    <path class="f-accent" d="M240 192 C222 126 118 124 120 214 C122 292 208 340 240 392 C274 342 362 290 360 212 C358 126 258 128 240 192 Z"/>
+    <!-- face -->
+    <circle class="f-ink" cx="203" cy="222" r="6"/>
+    <circle class="f-ink" cx="277" cy="222" r="6"/>
+    <ellipse class="f-blush" cx="176" cy="248" rx="15" ry="10"/>
+    <ellipse class="f-blush" cx="304" cy="248" rx="15" ry="10"/>
+    <path class="f-none" d="M222 244 C232 258 248 258 258 244"/>
+    <!-- sign -->
+    <g transform="rotate(-4 240 338)">
+      <rect class="f-surface" x="124" y="296" width="232" height="84" rx="10"/>
+      <text x="240" y="349" text-anchor="middle" font-size="36">кажи да?</text>
+    </g>
+    <!-- arms and hands -->
+    <path class="f-none" d="M128 270 C106 280 100 306 122 326"/>
+    <path class="f-none" d="M352 262 C376 270 382 296 358 312"/>
+    <circle class="f-accent" cx="123" cy="328" r="10"/>
+    <circle class="f-accent" cx="357" cy="314" r="10"/>
+    <!-- small hearts -->
+    <path class="f-none" d="M78 108 C56 94 62 78 78 88 C94 78 100 94 78 108 Z"/>
+    <path class="f-none" d="M410 160 C390 148 394 132 410 141 C426 132 430 148 410 160 Z"/>
+    <path class="f-none" d="M414 420 C394 408 398 392 414 401 C430 392 434 408 414 420 Z"/>
+    <!-- sparkles -->
+    <path class="f-none" d="M404 62 C406 76 410 80 424 82 C410 84 406 88 404 102 C402 88 398 84 384 82 C398 80 402 76 404 62 Z"/>
+    <path class="f-none" d="M62 216 C63 226 66 229 76 230 C66 231 63 234 62 244 C61 234 58 231 48 230 C58 229 61 226 62 216 Z"/>
+  </svg>
+</div>
+
+          <div data-section="ask-headline">
+  <p class="ask-headline-hey">БебЦе!</p>
+  <h1 id="ask-headline-title">Чийт хапване на Коледния&nbsp;Базар?</h1>
+  <p class="lead">Имам много сериозно предложение. Включва теб, мен и храна, за която диетата няма да разбере.</p>
+</div>
+
+          <div data-section="ask-buttons">
+  <div class="ask-buttons-row">
+    <button class="btn btn-primary btn-lg" type="button" data-action="yes" id="ask-buttons-yes">Да, разбира се 💖</button>
+    <button class="btn btn-secondary" type="button" id="ask-buttons-no">Не</button>
+  </div>
+  <p class="fine" role="status" aria-live="polite" id="ask-buttons-status"></p>
+</div>
+
+        </div>
+      </div>
+      <div class="band band-blush">
+        <div class="wrap grid case-grid">
+          <section data-section="case-intro" class="band band-blush">
+  <div class="wrap">
+    <div class="case-intro-copy">
+      <h2>Още се чудиш? Донесох доказателства.</h2>
+      <p class="lead">Четири доказателства, представени напълно безпристрастно.</p>
+    </div>
+  </div>
+</section>
+
+          <article class="card" data-section="case-wait" aria-labelledby="case-wait-title">
+  <h3 id="case-wait-title">Доказателство А: аз, докато чакам</h3>
+  <div class="case-wait-panels">
+    <figure class="case-wait-panel">
+      <div class="case-wait-art">
+        <svg class="doodle" viewBox="0 0 240 200" role="img" aria-label="Спокойно сърчице с усмивка държи телефон">
+          <path class="f-soft" d="M120 176 C58 134 36 98 52 66 C68 38 108 42 120 70 C132 42 172 38 188 66 C204 98 182 134 120 176 Z"/>
+          <ellipse class="f-blush" cx="82" cy="106" rx="11" ry="7"/>
+          <ellipse class="f-blush" cx="158" cy="106" rx="11" ry="7"/>
+          <circle class="f-ink" cx="100" cy="92" r="4"/>
+          <circle class="f-ink" cx="140" cy="92" r="4"/>
+          <path class="f-none" d="M108 108 C114 116 126 116 132 108"/>
+          <path class="f-none" d="M62 112 C74 126 90 136 104 140"/>
+          <path class="f-none" d="M178 112 C166 126 150 136 136 140"/>
+          <rect class="f-surface" x="104" y="124" width="32" height="46" rx="6"/>
+          <path class="f-none" d="M114 134 H126"/>
+          <circle class="f-accent" cx="120" cy="158" r="4"/>
+        </svg>
+      </div>
+      <figcaption>Аз, докато ти пращам линка: пълно спокойствие.</figcaption>
+    </figure>
+    <figure class="case-wait-panel">
+      <div class="case-wait-art">
+        <svg class="doodle" viewBox="0 0 240 200" role="img" aria-label="Същото сърчице с ококорени очи и две капки пот стиска телефона">
+          <path class="f-soft" d="M120 176 C58 134 36 98 52 66 C68 38 108 42 120 70 C132 42 172 38 188 66 C204 98 182 134 120 176 Z"/>
+          <ellipse class="f-blush" cx="76" cy="108" rx="11" ry="7"/>
+          <ellipse class="f-blush" cx="164" cy="108" rx="11" ry="7"/>
+          <circle class="f-surface" cx="98" cy="90" r="11"/>
+          <circle class="f-surface" cx="142" cy="90" r="11"/>
+          <circle class="f-ink" cx="99" cy="91" r="3"/>
+          <circle class="f-ink" cx="141" cy="91" r="3"/>
+          <path class="f-none" d="M110 112 C114 108 118 116 122 112 C126 108 130 116 134 112"/>
+          <path class="f-none" d="M62 112 C70 124 82 134 98 142"/>
+          <path class="f-none" d="M178 112 C170 124 158 134 142 142"/>
+          <rect class="f-surface" x="98" y="126" width="44" height="56" rx="6"/>
+          <path class="f-none" d="M110 138 H130"/>
+          <circle class="f-accent" cx="120" cy="168" r="4"/>
+          <path class="f-soft" d="M44 40 C38 50 36 56 44 60 C52 56 50 50 44 40 Z"/>
+          <path class="f-soft" d="M198 30 C192 40 190 46 198 50 C206 46 204 40 198 30 Z"/>
+          <path class="f-none" d="M24 96 L12 92"/>
+          <path class="f-none" d="M24 112 L10 112"/>
+          <path class="f-none" d="M216 96 L228 92"/>
+        </svg>
+      </div>
+      <figcaption>Аз, четири секунди по-късно:</figcaption>
+    </figure>
+  </div>
+</article>
+
+          <article class="card" data-section="case-pros-cons" aria-labelledby="case-pros-cons-title">
+  <h3 id="case-pros-cons-title">Доказателство Б: списък за и против</h3>
+  <div class="case-pros-cons-cols">
+    <div class="case-pros-cons-col">
+      <h4 class="case-pros-cons-label">За</h4>
+      <ul class="case-pros-cons-list">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Ти</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Аз</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Палачинка с шоколад</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Смея се на шегите ти</span></li>
+      </ul>
+    </div>
+    <div class="case-pros-cons-col">
+      <h4 class="case-pros-cons-label">Против</h4>
+      <p class="case-pros-cons-none">Ще ти открадна една хапка. Най-много две.</p>
+    </div>
+  </div>
+</article>
+
+          <article class="card card-blush" data-section="case-forecast" aria-labelledby="case-forecast-title">
+  <h3 id="case-forecast-title">Доказателство В: прогноза за срещата</h3>
+  <div class="cf-hero">
+    <svg class="doodle cf-sun" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+      <g class="f-none">
+        <path d="M36 4 L36 11" />
+        <path d="M36 61 L36 68" />
+        <path d="M4 36 L11 36" />
+        <path d="M61 36 L68 36" />
+        <path d="M13.5 13.5 L18.5 18.5" />
+        <path d="M53.5 53.5 L58.5 58.5" />
+        <path d="M58.5 13.5 L53.5 18.5" />
+        <path d="M18.5 53.5 L13.5 58.5" />
+      </g>
+      <path class="f-soft" d="M36 17 C46.5 16.6 55.4 25 55.2 36.2 C55 47.3 46.6 55.3 36 55 C25.2 55.4 16.8 47 17 35.8 C17.2 25.2 25.6 17.3 36 17 Z" />
+      <path class="f-accent" d="M36 46 C29 41 25.5 37.5 25.5 33.2 C25.5 30 27.9 27.8 30.7 27.8 C33.2 27.8 35 29.3 36 31.2 C37 29.3 38.8 27.8 41.3 27.8 C44.1 27.8 46.5 30 46.5 33.2 C46.5 37.5 43 41 36 46 Z" />
+    </svg>
+    <p class="cf-figure">
+      <span class="cf-number tabular">100%</span>
+      <span class="cf-label">шанс за страхотна вечер</span>
+    </p>
+  </div>
+  <dl class="kv cf-kv">
+    <dt>Комплименти</dt>
+    <dd>Разкъсани, засилващи се вечерта</dd>
+    <dt>Студени ръце</dt>
+    <dd>Ще ги стопля</dd>
+    <dt>Захар</dt>
+    <dd>Гарантирана</dd>
+  </dl>
+</article>
+
+          <article class="card" data-section="case-terms" aria-labelledby="case-terms-title">
+  <h3 id="case-terms-title">Доказателство Г: дребният шрифт</h3>
+  <ol class="case-terms-list">
+    <li>Последната хапка се дели, почти честно.</li>
+    <li>Имаш право на вето по всяко време.</li>
+    <li>Държането за ръце е по желание, но се препоръчва.</li>
+    <li>Връщане на хубаво настроение не се приема.</li>
+  </ol>
+  <div class="case-terms-sign">
+    <p class="fine">Подпис: авторът на този сайт</p>
+  </div>
+</article>
+
+          <div data-section="case-cta">
+  <h2>Доказателствата са представени.</h2>
+  <div class="case-cta-row">
+    <button class="btn btn-primary btn-lg" data-action="yes">Да, разбира се 💖</button>
+    <a class="btn btn-secondary" href="#ask">Обратно към въпроса</a>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" data-stage-panel="yes" aria-label="Планът за базара">
+      <div class="band">
+        <div class="wrap grid yes-grid">
+          <section data-section="yes-headline" aria-labelledby="yes-headline-title" lang="bg">
+  <div class="yes-headline-inner">
+    <h1 id="yes-headline-title" tabindex="-1" data-autofocus>Знаех си, БебЦе! Базарът ни&nbsp;чака.</h1>
+    <p class="lead">Остава най-важното: с какво започваме?</p>
+  </div>
+</section>
+
+          <div data-section="yes-stars">
+  <svg class="doodle" viewBox="0 0 440 400" role="img" aria-label="Две щастливи сърчица се държат за ръце под пет звезди" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="yes-stars-star" d="M1 -30 L8 -11 L28 -9 L12 4 L18 25 L0 13 L-17 24 L-12 4 L-29 -9 L-8 -11 Z"/>
+    </defs>
+
+    <!-- five stars in an arc -->
+    <use href="#yes-stars-star" class="f-accent" transform="translate(60 142) rotate(-14)"/>
+    <use href="#yes-stars-star" class="f-accent" transform="translate(135 86) rotate(8) scale(1.1)"/>
+    <use href="#yes-stars-star" class="f-accent" transform="translate(220 58) rotate(-5) scale(1.3)"/>
+    <use href="#yes-stars-star" class="f-accent" transform="translate(305 86) rotate(-9) scale(1.1)"/>
+    <use href="#yes-stars-star" class="f-accent" transform="translate(380 142) rotate(12)"/>
+
+    <!-- outer arms -->
+    <path class="f-none" d="M96 272 Q78 288 75 262"/>
+    <path class="f-none" d="M346 272 Q364 288 366 262"/>
+
+    <!-- left heart (accent) -->
+    <path class="f-accent" d="M150 236 C150 205 100 200 95 246 C92 286 135 316 150 342 C165 316 208 286 205 246 C200 200 150 205 150 236 Z"/>
+    <ellipse class="f-blush" cx="121" cy="271" rx="9" ry="6"/>
+    <ellipse class="f-blush" cx="179" cy="271" rx="9" ry="6"/>
+    <path class="f-none" d="M130 256 Q137 246 144 256"/>
+    <path class="f-none" d="M156 256 Q163 246 170 256"/>
+    <path class="f-surface" d="M140 268 Q150 286 160 268 Z"/>
+
+    <!-- right heart (soft) -->
+    <path class="f-soft" d="M290 238 C290 207 240 202 235 248 C232 288 275 318 290 344 C305 318 348 288 345 248 C340 202 290 207 290 238 Z"/>
+    <ellipse class="f-blush" cx="261" cy="273" rx="9" ry="6"/>
+    <ellipse class="f-blush" cx="319" cy="273" rx="9" ry="6"/>
+    <path class="f-none" d="M270 258 Q277 248 284 258"/>
+    <path class="f-none" d="M296 258 Q303 248 310 258"/>
+    <path class="f-ink" d="M280 270 Q290 288 300 270 Z"/>
+
+    <!-- party hat -->
+    <path class="f-surface" d="M300 226 L324 172 L340 230 Z"/>
+    <path class="f-none" d="M310 204 L331 209"/>
+    <circle class="f-accent" cx="324" cy="168" r="7"/>
+
+    <!-- held hands -->
+    <path class="f-none" d="M203 274 Q214 292 220 298"/>
+    <path class="f-none" d="M237 276 Q226 292 220 298"/>
+    <circle class="f-surface" cx="220" cy="300" r="9"/>
+  </svg>
+</div>
+
+        </div>
+      </div>
+      <div class="band band-blush">
+        <div class="wrap grid plans-grid">
+          <div data-section="plan-intro">
+  <h2 id="plan-intro-title">С какво започваме?</h2>
+  <p class="lead">Избери първата хапка. Останалото го опитваме всичкото.</p>
+</div>
+
+          <div data-section="plan-coffee">
+  <button type="button" class="choice" data-action="plan" data-value="warm" aria-pressed="false">
+    <span class="choice-check" aria-hidden="true"></span>
+    <span class="plan-coffee-art inner">
+      <svg class="doodle" viewBox="0 0 400 300" role="img" aria-label="Две димящи чаши с греяно вино и горещ шоколад под гирлянд">
+        <!-- string of lights -->
+        <path class="f-none" d="M30 24 C80 44 110 12 160 34 C210 54 240 14 290 32 C330 46 355 20 375 28"/>
+        <path class="f-accent" d="M80 34 C74 34 72 44 78 50 C84 56 92 50 90 42 C89 37 85 34 80 34 Z"/>
+        <path class="f-soft" d="M168 38 C162 38 160 48 166 54 C172 60 180 54 178 46 C177 41 173 38 168 38 Z"/>
+        <path class="f-accent" d="M256 30 C250 30 248 40 254 46 C260 52 268 46 266 38 C265 33 261 30 256 30 Z"/>
+        <path class="f-soft" d="M334 34 C328 34 326 44 332 50 C338 56 346 50 344 42 C343 37 339 34 334 34 Z"/>
+        <!-- steam -->
+        <path class="f-none" d="M104 138 C92 124 116 116 112 102 C110 94 118 90 126 88"/>
+        <path class="f-none" d="M296 138 C308 124 284 116 288 102 C290 94 282 90 274 88"/>
+        <!-- heart -->
+        <path class="f-accent" d="M200 124 C168 104 173 72 193 74 C198 75 200 79 200 83 C200 79 203 75 208 74 C228 72 232 104 200 124 Z"/>
+        <ellipse class="f-blush" cx="187" cy="96" rx="5" ry="3"/>
+        <ellipse class="f-blush" cx="213" cy="96" rx="5" ry="3"/>
+        <!-- mug one: mulled wine, cinnamon, orange -->
+        <path class="f-none" d="M158 170 C190 166 190 214 156 214"/>
+        <path class="f-surface" d="M54 146 L62 236 Q63 250 78 250 L128 250 Q143 250 144 236 L152 146 Z"/>
+        <path class="f-accent" d="M58 156 L148 156 L146 186 L60 186 Z"/>
+        <path class="f-soft" d="M44 146 Q44 138 54 138 L152 138 Q162 138 162 146 Z"/>
+        <path class="f-soft" d="M120 138 L132 100 L140 104 L130 140 Z"/>
+        <path class="f-ink" d="M84 138 L134 98 L138 104 L90 140 Z"/>
+        <circle class="f-soft" cx="70" cy="138" r="16"/>
+        <path class="f-none" d="M70 124 L70 152 M56 138 L84 138"/>
+        <!-- mug two: hot chocolate, whipped cream -->
+        <path class="f-none" d="M342 170 C374 166 374 214 340 214"/>
+        <path class="f-surface" d="M238 146 L246 236 Q247 250 262 250 L312 250 Q327 250 328 236 L336 146 Z"/>
+        <path class="f-soft" d="M242 156 L332 156 L330 186 L244 186 Z"/>
+        <path class="f-surface" d="M246 146 Q246 138 256 138 L328 138 Q338 138 338 146 Z"/>
+        <path class="f-blush" d="M254 138 Q250 120 270 120 Q272 104 290 108 Q308 102 312 120 Q330 122 326 138 Z"/>
+        <path class="f-none" d="M268 126 C282 118 296 118 312 126"/>
+      </svg>
+    </span>
+    <h3>Греяно вино или горещ шоколад</h3>
+    <span class="muted">Нещо горещо в ръцете, докато обикаляме.</span>
+  </button>
+</div>
+
+          <button type="button" class="choice" data-section="plan-dinner" data-action="plan" data-value="savory" aria-pressed="false">
+  <span class="choice-check" aria-hidden="true"></span>
+  <span class="plan-dinner-art" role="img" aria-label="Наденичка в хлебче и голям брецел на картонена табличка">
+    <svg class="doodle" viewBox="0 0 400 300" focusable="false" aria-hidden="true">
+      <!-- heart -->
+      <path class="f-accent" d="M200 62 C178 44 184 24 198 28 C200 29 200 31 200 33 C200 31 200 29 202 28 C216 24 222 44 200 62 Z"/>
+      <!-- paper tray, seen from above -->
+      <path class="f-surface" d="M44 168 Q44 154 60 154 L340 154 Q356 154 356 168 L336 250 Q333 264 318 264 L82 264 Q67 264 64 250 Z"/>
+      <path class="f-soft" d="M66 174 L334 174 L320 238 Q318 244 310 244 L90 244 Q82 244 80 238 Z"/>
+      <!-- bun, back half -->
+      <path class="f-ground" d="M72 196 C68 166 92 160 142 160 C192 160 216 166 212 196 Z"/>
+      <!-- sausage -->
+      <path class="f-accent" d="M62 184 C60 172 72 170 90 170 L196 170 C214 170 226 172 224 184 C222 196 212 198 196 198 L90 198 C72 198 64 196 62 184 Z"/>
+      <!-- bun, front half -->
+      <path class="f-ground" d="M70 192 C100 200 184 200 214 192 C220 222 210 238 190 238 L94 238 C74 238 66 222 70 192 Z"/>
+      <!-- mustard -->
+      <path class="f-none" d="M80 184 C88 174 94 194 104 184 C114 174 120 194 130 184 C140 174 146 194 156 184 C166 174 172 194 182 184 C192 174 198 192 208 182"/>
+      <!-- pretzel leaning on the tray -->
+      <g transform="translate(-12 0)">
+        <path class="f-none" style="stroke-width:19" d="M338 204 C326 184 312 168 300 152 C290 138 282 124 270 120 C236 126 234 236 300 246 C366 236 364 126 330 120 C318 124 310 138 300 152 C288 168 274 184 262 204"/>
+        <path class="f-none" style="stroke:var(--ground);stroke-width:12" d="M338 204 C326 184 312 168 300 152 C290 138 282 124 270 120 C236 126 234 236 300 246 C366 236 364 126 330 120 C318 124 310 138 300 152 C288 168 274 184 262 204"/>
+        <circle class="f-surface" cx="256" cy="168" r="2.5"/>
+        <circle class="f-surface" cx="344" cy="168" r="2.5"/>
+        <circle class="f-surface" cx="300" cy="244" r="2.5"/>
+        <circle class="f-surface" cx="286" cy="130" r="2.5"/>
+        <circle class="f-surface" cx="318" cy="130" r="2.5"/>
+      </g>
+    </svg>
+  </span>
+  <span class="plan-dinner-text">
+    <h3>Нещо солено и мазно</h3>
+    <span class="muted plan-dinner-line">Наденички, картофки – диетата е в отпуск.</span>
+  </span>
+</button>
+
+          <div data-section="plan-movie">
+  <button type="button" class="choice" data-action="plan" data-value="sweet" aria-pressed="false">
+    <span class="choice-check" aria-hidden="true"></span>
+    <span class="inner plan-movie-art">
+      <svg class="doodle" viewBox="0 0 400 300" role="img" aria-label="Палачинка с шоколад във фунийка и захарен памук">
+        <!-- cotton-candy cloud on a stick -->
+        <path class="f-none" d="M300 170 L300 276"/>
+        <path class="f-soft" d="M250 130 C236 130 228 114 240 102 C238 82 262 70 276 82 C286 64 316 64 324 84 C344 80 362 98 352 116 C366 128 358 150 338 150 C330 164 308 168 298 156 C286 164 262 160 258 148 C254 146 252 138 250 130 Z"/>
+        <path class="f-none" d="M268 112 Q284 100 300 112 M290 134 Q310 122 330 134"/>
+        <!-- heart popping out -->
+        <path class="f-accent" d="M108 72 C96 58 74 50 74 32 C74 18 94 14 108 28 C122 14 142 18 142 32 C142 50 120 58 108 72 Z"/>
+        <g transform="translate(-12 0)">
+          <!-- pancake folded into a quarter triangle, rounded edge up -->
+          <path class="f-soft" d="M88 134 Q88 88 160 84 Q232 88 232 134 L160 252 Z"/>
+          <path class="f-none" d="M160 84 L160 176 M124 110 Q136 140 160 176"/>
+          <!-- paper sleeve with straight sides -->
+          <path class="f-surface" d="M104 176 L216 176 L168 266 L152 266 Z"/>
+          <path class="f-none" d="M136 176 L156 266 M184 176 L164 266"/>
+          <!-- chocolate drip over the top edge -->
+          <path class="f-accent" d="M88 134 Q88 88 160 84 Q232 88 232 134 Q222 140 212 138 L206 150 Q206 158 198 158 Q190 158 190 146 L190 140 Q176 138 170 142 Q170 166 162 166 Q154 166 154 144 Q140 140 130 142 Q130 156 122 156 Q114 156 114 142 Q98 140 88 134 Z"/>
+        </g>
+        <!-- sprinkles -->
+        <path class="f-none" d="M330 196 L342 190 M354 208 L366 214 M270 206 L260 214"/>
+      </svg>
+    </span>
+    <span class="plan-movie-text">
+      <h3>Нещо сладко</h3>
+      <span class="muted plan-movie-line">Палачинка с шоколад, а после захарен памук.</span>
+    </span>
+  </button>
+</div>
+
+          <section class="card" data-section="day-picker" aria-labelledby="day-picker-title">
+  <h3 id="day-picker-title">Имаш ли ден наум? (по желание)</h3>
+  <div class="chip-row" role="group" aria-label="Предпочитан ден">
+    <button type="button" class="chip" data-action="day" data-value="Петък" aria-pressed="false">Петък</button>
+    <button type="button" class="chip" data-action="day" data-value="Събота" aria-pressed="false">Събота</button>
+    <button type="button" class="chip" data-action="day" data-value="Неделя" aria-pressed="false">Неделя</button>
+    <button type="button" class="chip" data-action="day" data-value="Делнична вечер" aria-pressed="false">Делнична вечер</button>
+    <button type="button" class="chip" data-action="day" data-value="Ти избери" aria-pressed="false">Ти избери</button>
+  </div>
+  <p class="fine">Можеш да го пропуснеш. Ще се разберем после.</p>
+</section>
+
+          <div class="card" data-section="note-field">
+  <label class="field-label" for="date-note">Нещо, което трябва да знам? (по желание)</label>
+  <textarea id="date-note" class="field" rows="3" maxlength="140" data-input="note" placeholder="Искам палачинка. И ще ти открадна картофките."></textarea>
+  <div class="note-field-foot">
+    <span class="fine tabular" data-bind="note-count">0 / 140</span>
+  </div>
+</div>
+
+        </div>
+      </div>
+      <div class="band">
+        <div class="wrap grid reply-grid">
+          <section data-section="summary-card" aria-labelledby="summary-card-title">
+  <article class="card card-blush summary-card-ticket">
+    <div class="summary-card-main">
+      <h2 id="summary-card-title">Срещата ни, черно на бяло</h2>
+      <dl class="kv">
+        <dt>Покана</dt>
+        <dd>Чийт хапване на Коледния Базар</dd>
+        <dt>Започваме с</dt>
+        <dd><span data-bind="plan">Още не е избрано</span></dd>
+        <dt>Ден</dt>
+        <dd><span data-bind="day">Когато е удобно и на двамата</span></dd>
+        <dt data-show-if="note">Бележка</dt>
+        <dd data-show-if="note"><span data-bind="note"></span></dd>
+        <dt>Отговор</dt>
+        <dd>Каза да</dd>
+      </dl>
+      <p class="fine" data-show-if="no-plan">Избери първата хапка горе и това ще се попълни.</p>
+    </div>
+    <div class="summary-card-stub" aria-hidden="true">
+      <svg class="doodle" viewBox="0 0 80 80" width="80" height="80" focusable="false">
+        <path class="f-accent" d="M40 70 C14 52 8 38 10 27 C12 16 26 12 34 20 C37 23 39 26 40 28 C41 26 43 23 46 20 C54 12 68 16 70 27 C72 38 66 52 40 70 Z"/>
+        <circle class="f-ink" cx="30" cy="38" r="2.5"/>
+        <circle class="f-ink" cx="50" cy="38" r="2.5"/>
+        <ellipse class="f-blush" cx="23" cy="45" rx="5" ry="3.2"/>
+        <ellipse class="f-blush" cx="57" cy="45" rx="5" ry="3.2"/>
+        <path class="f-none" d="M34 47 C37 52 43 52 46 47"/>
+      </svg>
+    </div>
+  </article>
+</section>
+
+          <div class="card" data-section="reply-copy">
+  <h2 id="reply-copy-title">Прати ми отговора</h2>
+  <p class="lead">Копирай го и ми го прати, където ти е удобно.</p>
+  <p class="reply-box" data-bind="reply" aria-labelledby="reply-copy-title"></p>
+  <div class="reply-copy-actions">
+    <button type="button" class="btn btn-primary" data-action="copy">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="9" width="12" height="12" rx="3"></rect>
+        <path d="M5 15a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h7a2 2 0 0 1 2 2"></path>
+      </svg>
+      Копирай отговора
+    </button>
+    <p class="status" role="status" aria-live="polite" data-bind="copy-status"></p>
+  </div>
+  <p class="fine">Нищо от тази страница не се изпраща и не се запазва. Остава само в браузъра ти.</p>
+</div>
+
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="band-foot">
+    <div class="wrap">
+      <footer data-section="footer-note" class="band-foot">
+  <div class="wrap footer-note-row">
+    <p class="footer-note-line small muted">
+      <svg class="doodle footer-note-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="f-none" d="M12 20.5C6 16.2 3 12.9 3 9.2 3 6.4 5.1 4.5 7.6 4.5c1.9 0 3.5 1 4.4 2.6.9-1.6 2.5-2.6 4.4-2.6 2.5 0 4.6 1.9 4.6 4.7 0 3.700-3 7-9 11.300z"/>
+      </svg>
+      <span>Направено с неразумно много надежда.</span>
+    </p>
+    <button type="button" class="btn btn-quiet" data-action="restart">Отначало</button>
+  </div>
+</footer>
+
+    </div>
+  </footer>
+
+  <script>/* Date invite — the shared flow. Nothing is sent or saved: state lives only in this tab.
+ *
+ * Sections talk to it with data attributes, never globals:
+ *   data-action="yes"       → stage "yes" + confetti
+ *   data-action="restart"   → clears everything, stage "ask"
+ *   data-action="plan"  data-value="warm|savory|sweet"   = the first bite at the Christmas market (aria-pressed kept in sync)
+ *   data-action="day"   data-value="Петък|Събота|Неделя|Делнична вечер|Ти избери"  (click again to clear)
+ *   data-action="copy"      → copies the reply text to the clipboard
+ *   data-input="note"       → optional note, 140 characters
+ * It writes text into:
+ *   [data-bind="plan"] [data-bind="day"] [data-bind="note"] [data-bind="note-count"]
+ *   [data-bind="reply"] [data-bind="copy-status"]
+ * It sets on <html>: data-stage, data-plan, data-day, data-has-note; and mirrors data-stage, data-plan,
+ * data-day onto every [data-section] root, so section CSS reads them as [data-section="x"][data-stage="yes"].
+ * On every change it dispatches a non-bubbling CustomEvent "date:change" on each [data-section]
+ * root, detail = { stage, plan, day, note, reply }. Listen with root.addEventListener('date:change', …).
+ * Open the page with #yes to preview that stage.
+ */
+(function () {
+  var html = document.documentElement;
+  var INVITE = 'Чийт хапване на Коледния Базар';
+  var PLANS = { warm: 'Греяно вино или горещ шоколад', savory: 'Нещо солено и мазно', sweet: 'Нещо сладко' };
+  var NOTE_MAX = 140;
+  var state = { stage: 'ask', plan: '', day: '', note: '' };
+
+  function reduced() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function planLabel() { return PLANS[state.plan] || ''; }
+
+  function replyText() {
+    var lines = ['Да! Идвам на ' + INVITE.charAt(0).toLowerCase() + INVITE.slice(1) + ' 💖'];
+    lines.push('Започваме с: ' + (planLabel() || 'ти избери, имам ти доверие'));
+    lines.push('Ден: ' + (state.day || 'когато е удобно и на двамата'));
+    if (state.note) lines.push('Бележка: ' + state.note);
+    lines.push('Оценка: пет звезди, авансово.');
+    return lines.join('\n');
+  }
+
+  function setBind(name, text) {
+    var els = document.querySelectorAll('[data-bind="' + name + '"]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = text;
+  }
+
+  function setAttr(name, value) {
+    if (value) html.setAttribute(name, value); else html.removeAttribute(name);
+  }
+
+  function syncPressed(action, value) {
+    var els = document.querySelectorAll('[data-action="' + action + '"]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].setAttribute('aria-pressed', String(!!value && els[i].getAttribute('data-value') === value));
+    }
+  }
+
+  function render() {
+    html.setAttribute('data-stage', state.stage);
+    setAttr('data-plan', state.plan);
+    setAttr('data-day', state.day);
+    setAttr('data-has-note', state.note ? 'true' : '');
+    syncPressed('plan', state.plan);
+    syncPressed('day', state.day);
+
+    setBind('plan', planLabel() || 'Още не е избрано');
+    setBind('day', state.day || 'Когато е удобно и на двамата');
+    setBind('note', state.note);
+    setBind('note-count', state.note.length + ' / ' + NOTE_MAX);
+    var reply = replyText();
+    setBind('reply', reply);
+
+    var detail = { stage: state.stage, plan: state.plan, day: state.day, note: state.note, reply: reply };
+    var roots = document.querySelectorAll('[data-section]');
+    for (var i = 0; i < roots.length; i++) {
+      /* Mirror state onto each root so scoped CSS can read it: [data-section="x"][data-stage="yes"][data-plan] */
+      roots[i].setAttribute('data-stage', state.stage);
+      if (state.plan) roots[i].setAttribute('data-plan', state.plan); else roots[i].removeAttribute('data-plan');
+      if (state.day) roots[i].setAttribute('data-day', state.day); else roots[i].removeAttribute('data-day');
+      roots[i].dispatchEvent(new CustomEvent('date:change', { detail: detail }));
+    }
+  }
+
+  function goTo(stage) {
+    state.stage = stage;
+    setBind('copy-status', '');
+    render();
+    window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+    var panel = document.querySelector('[data-stage-panel="' + stage + '"]');
+    if (!panel) return;
+    var target = panel.querySelector('[data-autofocus]') || panel.querySelector('h1, h2');
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function restart() {
+    state.plan = '';
+    state.day = '';
+    state.note = '';
+    var notes = document.querySelectorAll('[data-input="note"]');
+    for (var i = 0; i < notes.length; i++) notes[i].value = '';
+    goTo('ask');
+  }
+
+  /* ---------- Copy ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyReply() {
+    var text = replyText();
+    function done(ok) {
+      setBind('copy-status', ok
+        ? 'Копирано. Пусни ми го в съобщение, когато решиш.'
+        : 'Браузърът не позволи копиране. Маркирай текста горе и го копирай ръчно.');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- Confetti ---------- */
+  function confetti() {
+    if (reduced()) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'confetti';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) { canvas.remove(); return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+
+    var cs = getComputedStyle(html);
+    var colors = ['--accent', '--blush', '--ink', '--accent-soft'].map(function (v) { return cs.getPropertyValue(v).trim() || '#C8285A'; });
+    var count = w < 600 ? 90 : 150;
+    var pieces = [];
+    for (var i = 0; i < count; i++) {
+      var fromLeft = i % 2 === 0;
+      pieces.push({
+        x: fromLeft ? w * 0.15 : w * 0.85,
+        y: h * 0.75,
+        vx: (fromLeft ? 1 : -1) * (2 + Math.random() * 7),
+        vy: -(9 + Math.random() * 9),
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        s: 7 + Math.random() * 8,
+        heart: Math.random() < 0.4,
+        c: colors[i % colors.length]
+      });
+    }
+    var start = performance.now();
+    var LIFE = 1800;
+
+    function heart(s) {
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.3);
+      ctx.bezierCurveTo(-s, -s * 0.3, -s * 0.45, -s, 0, -s * 0.45);
+      ctx.bezierCurveTo(s * 0.45, -s, s, -s * 0.3, 0, s * 0.3);
+      ctx.fill();
+    }
+
+    function frame(now) {
+      var t = now - start;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalAlpha = t > LIFE - 400 ? Math.max(0, (LIFE - t) / 400) : 1;
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        p.vy += 0.32; p.vx *= 0.99;
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        if (p.heart) heart(p.s); else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        ctx.restore();
+      }
+      if (t < LIFE) requestAnimationFrame(frame); else canvas.remove();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Wiring ---------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-action]');
+    if (!el || el.getAttribute('aria-disabled') === 'true' || el.disabled) return;
+    var action = el.getAttribute('data-action');
+    var value = el.getAttribute('data-value') || '';
+    if (el.tagName === 'A') e.preventDefault();
+    switch (action) {
+      case 'yes': goTo('yes'); confetti(); break;
+      case 'restart': restart(); break;
+      case 'plan': if (PLANS[value]) { state.plan = value; render(); } break;
+      case 'day': state.day = state.day === value ? '' : value; render(); break;
+      case 'copy': copyReply(); break;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches('[data-input="note"]')) return;
+    if (el.value.length > NOTE_MAX) el.value = el.value.slice(0, NOTE_MAX);
+    state.note = el.value.trim();
+    setBind('copy-status', '');
+    render();
+  });
+
+  function init() {
+    var hash = (location.hash || '').replace('#', '');
+    if (hash === 'yes') state.stage = hash;
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>(function(root){
+const yes = root.querySelector('#ask-buttons-yes');
+const no = root.querySelector('#ask-buttons-no');
+const status = root.querySelector('#ask-buttons-status');
+
+const labels = [
+  'Сигурна ли си?',
+  'Ами ако има захарен памук?',
+  'БебЦе, не се прави на интересна.',
+  'Вече казах на огледалото.',
+  'Добре де, а наденички?',
+  'Ще ти дам последната хапка.',
+  'Дори палачинка с шоколад?',
+  'БебЦе, виж колко порасна „Да“.',
+  'Добре, този бутон се предава.'
+];
+const grows = [1.03, 1.06, 1.09, 1.12, 1.24, 1.36, 1.48, 1.6, 1.72];
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let attempts = 0;
+let swapped = false;
+let x = 0;
+let y = 0;
+
+function setPos(nx, ny) {
+  x = nx; y = ny;
+  root.style.setProperty('--ask-buttons-x', nx + 'px');
+  root.style.setProperty('--ask-buttons-y', ny + 'px');
+}
+
+function overlaps(a, b, gap) {
+  return a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
+}
+
+function pickSpot() {
+  const arena = root.getBoundingClientRect();
+  const cs = getComputedStyle(root);
+  const padX = parseFloat(cs.paddingLeft) || 0;
+  const padY = parseFloat(cs.paddingTop) || 0;
+  const r = no.getBoundingClientRect();
+  const w = r.width, h = r.height;
+  const restL = r.left - x, restT = r.top - y;
+  const minL = arena.left + padX, maxL = arena.right - padX - w;
+  const minT = arena.top + padY, maxT = arena.bottom - padY - h;
+  if (maxL < minL || maxT < minT) return null;
+  const obstacles = [yes, status].map(el => el.getBoundingClientRect());
+  const gap = parseFloat(cs.gap) || 0;
+  let best = null, bestDist = -1;
+  for (let i = 0; i < 60; i++) {
+    const l = minL + Math.random() * (maxL - minL);
+    const t = minT + Math.random() * (maxT - minT);
+    const box = { left: l, top: t, right: l + w, bottom: t + h };
+    if (obstacles.some(o => overlaps(box, o, gap / 2))) continue;
+    const d = Math.hypot(l - r.left, t - r.top);
+    if (d > bestDist) { bestDist = d; best = { x: l - restL, y: t - restT }; }
+    if (d > Math.max(w, h)) break;
+  }
+  return best;
+}
+
+function dodge() {
+  if (reduce.matches) return;
+  const spot = pickSpot();
+  if (spot) setPos(spot.x, spot.y);
+}
+
+function attempt() {
+  if (swapped) return;
+  attempts += 1;
+  no.textContent = labels[attempts - 1];
+  root.style.setProperty('--ask-buttons-grow', String(grows[attempts - 1]));
+  if (attempts <= 4) dodge(); else setPos(0, 0);
+  if (attempts === 1) status.textContent = 'Бутонът „Не“ е малко срамежлив.';
+  if (attempts === 5) status.textContent = '„Да“ расте с всеки опит. Просто казвам.';
+}
+
+function swap() {
+  swapped = true;
+  setPos(0, 0);
+  no.className = 'btn btn-primary btn-lg';
+  no.textContent = 'Добре де, да! 💖';
+  no.setAttribute('data-action', 'yes');
+  status.textContent = 'Вече и двата казват „да“.';
+  no.focus();
+}
+
+no.addEventListener('pointerenter', (e) => {
+  if (swapped || e.pointerType !== 'mouse' || attempts >= 4) return;
+  attempt();
+});
+
+no.addEventListener('click', (e) => {
+  if (swapped) return;
+  e.stopPropagation();
+  if (attempts >= 9) { swap(); return; }
+  attempt();
+});
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (swapped || attempts === 0 || attempts > 4) return;
+    dodge();
+  }, 120);
+});
+
+function reset() {
+  attempts = 0;
+  swapped = false;
+  setPos(0, 0);
+  root.style.removeProperty('--ask-buttons-grow');
+  no.className = 'btn btn-secondary';
+  no.textContent = 'Не';
+  no.removeAttribute('data-action');
+  status.textContent = '';
+}
+
+root.addEventListener('date:change', (e) => {
+  if (e.detail && e.detail.stage === 'ask') reset();
+});
+
+})(document.querySelector('[data-section="ask-buttons"]'));</script>
+</body>
+</html>
